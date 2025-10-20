@@ -4,10 +4,11 @@ using movie.Areas.Admin.Models;
 
 namespace movie.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     public class CategoryController : Controller
     {
         private ApplicationDbContext _context = new();
-        [Area("Admin")]
+        
         [HttpGet]
         public IActionResult Index()
         {
@@ -22,7 +23,33 @@ namespace movie.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Create(Category category)
         {
-            return View();
+            _context.categories.Add(category);
+            _context.SaveChanges();
+            return RedirectToAction("Index", "Category");
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var category = _context.categories.FirstOrDefault(c => c.Id == id);
+
+            return View(category);
+        }
+        [HttpPost]
+        public IActionResult Edit(Category category)
+        {
+            _context.categories.Update(category);
+            _context.SaveChanges();
+            return RedirectToAction("Index", "Category");
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var category = _context.categories.FirstOrDefault(c => c.Id == id);
+            _context.categories.Remove(category);
+            _context.SaveChanges();
+            return RedirectToAction("Index", "Category");
         }
     }
 }

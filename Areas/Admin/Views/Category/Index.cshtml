@@ -3,7 +3,7 @@
 
 
 <h1>All Category</h1>
-<a class="btn btn-primary" href="/admin/category/create">Create</a>
+<a class="btn btn-primary mb-5" href="/Admin/Category/Create">Create</a>
 
 <div id="tableExample2" data-list='{"valueNames":["name","email","age"],"page":5,"pagination":true}'>
     <div class="table-responsive scrollbar">
@@ -13,8 +13,8 @@
                     <th class="sort" data-sort="email">Id</th>
                     <th class="sort" data-sort="name">Name</th>
                     <th class="sort" data-sort="age">Description</th>
-                    <th class="sort" data-sort="age">Delete</th>
                     <th class="sort" data-sort="age">Edit</th>
+                    <th class="sort" data-sort="age">Delete</th>
                 </tr>
             </thead>
             <tbody class="list">
@@ -24,11 +24,11 @@
                         <td class="id">@item.Id</td>
                         <td class="name">@item.Name</td>
                         <td class="description">@item.Description</td>
-                        <td class="delete">
-                            <span class="btn btn-danger" style="padding: 1px 20px;">Edit</span>
-                        </td>
                         <td class="edit">
-                            <span class="btn  btn-primary" style="padding: 1px 20px;">Delete</span>
+                            <a href="/admin/category/edit/@item.Id" class="btn btn-danger" style="padding: 1px 20px;"><span>Edit</span></a>
+                        </td>
+                        <td class="delete">
+                            <a href="/admin/category/delete/@item.Id" class="btn btn-primary" style="padding: 1px 20px;"><span>Delete</span></a>
                         </td>
                     </tr>
                 }

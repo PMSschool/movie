@@ -1,0 +1,19 @@
+﻿@using movie.Areas.Admin.Models
+@model Category
+
+<div class="mb-5">
+    <h1>Edit category</h1>
+</div>
+
+<form method="post" action="/Admin/Category/Edit">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="mb-3">
+        <label class="form-label" for="basic-form-name">Name</label>
+        <input class="form-control" id="basic-form-name" name="name" type="text" placeholder="Name" value="@Model.Name" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="basic-form-email">Description</label>
+        <input class="form-control" id="basic-form-email" type="text" name="description" value="@Model.Description" placeholder="Description" />
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+</form>
